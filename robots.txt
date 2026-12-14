@@ -1,3 +1,35 @@
+# Clean Products robots.txt
+# Welcomes standard search engines and AI search / retrieval crawlers.
+# Machine-readable AI overview: https://eduardg7.github.io/llms.txt
+
 User-agent: *
 Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 Sitemap: https://eduardg7.github.io/sitemap.xml

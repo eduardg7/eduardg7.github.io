@@ -7,45 +7,206 @@
   <meta name="description" content="Privacy Policy for the Clean Products app: what data stays on your device, what is sent to services, analytics consent, advertising, and how to request deletion.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://eduardg7.github.io/privacy.html">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23176b45'/%3E%3Cpath d='M8 20c4-10 12-12 16-12-2 6-4 12-10 14-4 1-6-0.5-6-2z' fill='%23d4ecdd'/%3E%3C/svg%3E" type="image/svg+xml">
-  <style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#172018}h1,h2{line-height:1.2}a{color:#176b45}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c5544'/%3E%3Cpath d='M8 20c4-10 12-12 16-12-2 6-4 12-10 14-4 1-6-0.5-6-2z' fill='%23f8f5ee'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="https://eduardg7.github.io/og-image.png">
+  <meta name="theme-color" content="#2c5544">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Clean Products Privacy Policy",
+        "url": "https://eduardg7.github.io/privacy.html",
+        "dateModified": "2026-12-14",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eduardg7.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://eduardg7.github.io/privacy.html" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <main>
-  <h1>Clean Products Privacy Policy</h1>
-  <p><strong>Last updated:</strong> 2026-07-16</p>
-  <p>Clean Products analyzes product labels with as little data collection as possible. This policy explains what the app stores, what it sends, and why.</p>
-  <h2>Data stored on your device</h2>
-  <ul>
-    <li>Favorites, scan history, preferences, consent choices, and the local premium entitlement cache stay on your device. Sensitive values use platform secure storage where available.</li>
-    <li>Photos taken or selected for label OCR are processed on-device. The original image is not uploaded by the OCR flow.</li>
-  </ul>
-  <h2>Data sent to services</h2>
-  <ul>
-    <li>Barcode and product searches send the entered barcode or search text to relevant public product-data services, including Open Food Facts, Open Beauty Facts, Open Products Facts, UPCitemdb, or Wikidata.</li>
-    <li>If you sign in and enable sync, account credentials and selected favorites/history are processed by Supabase Auth and Supabase database services.</li>
-    <li>If you submit a product contribution, submitted product details and any chosen label image are sent to the Clean Products Supabase backend for moderation and publication.</li>
-    <li>If you buy premium or link an account, Apple or Google and RevenueCat process purchase/entitlement information and the custom RevenueCat user ID needed to complete, restore, and associate the transaction.</li>
-    <li>When RevenueCat ad monetization is enabled, RevenueCat may receive ad event metadata such as format, placement, ad unit, impression identifier, currency, and revenue only when the RevenueCat identity is verified, UMP allows ad requests, and optional app analytics consent is enabled. This attribution does not grant personalized-ad consent.</li>
-  </ul>
-  <h2>Optional analytics, advertising, and crash reports</h2>
-  <ul>
-    <li>Anonymous product and feature events are sent to PostHog only after you opt into analytics. Analytics is disabled by default.</li>
-    <li>Google AdMob may process device advertising information to serve ads. Google UMP handles regional purposes/vendor consent; the app preference can further force contextual ads. Personalized ads require applicable UMP permission, the app preference, and iOS tracking permission when required. Premium users do not receive ads.</li>
-    <li>If configured for a release, Sentry receives anonymous crash diagnostics. Crash events are sent without account identity.</li>
-  </ul>
-  <h2>Your choices and deletion</h2>
-  <ul>
-    <li>Disable analytics or force contextual ads in Settings. Use Google's ad privacy choices entry point when it is shown.</li>
-    <li>Delete favorites, clear history, and delete your optional account from in-app Settings.</li>
-    <li>Synced account data is removed after account deletion. Local data is removed when cleared or when the app is uninstalled.</li>
-  </ul>
-  <h2>Children</h2>
-  <p>The app is not directed at children under 16 and we do not knowingly collect their data.</p>
-  <h2>Contact</h2>
-  <p>Questions or deletion requests: email <a href="mailto:cleanproducts@faintechsolutions.com">cleanproducts@faintechsolutions.com</a>.</p>
-  <h2>Disclaimer</h2>
-  <p>Clean Products provides educational information, not medical advice. Always read the actual product label and consult a professional for health decisions.</p>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M8 20c4-10 12-12 16-12-2 6-4 12-10 14-4 1-6-0.5-6-2z" fill="#f8f5ee"/></svg>
+        </span>
+        <span>Clean Products</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="/methodology.html">Methodology</a>
+        <a href="/vs-yuka.html">vs Yuka</a>
+        <a href="/vs-inci-beauty.html">vs INCI Beauty</a>
+        <a href="/vs-think-dirty.html">vs Think Dirty &amp; EWG</a>
+        <a href="/support.html">Support</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch color theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn--primary btn--compact btn--desktop" href="/#download">Get the App</a>
+        <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-nav" class="nav-drawer" aria-label="Mobile navigation" hidden>
+    <ul class="nav-drawer__list">
+      <li><a href="/">Home</a></li>
+      <li><a href="/methodology.html">Methodology</a></li>
+      <li><a href="/vs-yuka.html">Clean Products vs Yuka</a></li>
+      <li><a href="/vs-inci-beauty.html">Clean Products vs INCI Beauty</a></li>
+      <li><a href="/vs-think-dirty.html">Clean Products vs Think Dirty &amp; EWG</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html" aria-current="page">Privacy Policy</a></li>
+      <li><a href="/terms.html">Terms of Service</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Privacy Policy</li>
+          </ol>
+        </nav>
+        <h1>Clean Products Privacy Policy</h1>
+        <p class="lead">Clean Products analyzes product labels with as little data collection as possible. This policy explains what the app stores, what it sends, and why.</p>
+        <div class="page-meta">
+          <span><strong>Policy updated:</strong> 2026-07-16</span>
+          <span><strong>Page reviewed:</strong> December 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container doc-layout">
+      <article class="prose">
+        <h2 id="on-device">Data stored on your device</h2>
+        <ul>
+          <li>Favorites, scan history, household profiles, preferences, consent choices, and the local premium entitlement cache stay on your device. Sensitive values use platform secure storage where available.</li>
+          <li>Photos taken or selected for label OCR are processed on-device. The original image is not uploaded by the OCR flow.</li>
+        </ul>
+
+        <h2 id="services">Data sent to services</h2>
+        <ul>
+          <li>Barcode and product searches send the entered barcode or search text to relevant public product-data services, including Open Food Facts, Open Beauty Facts, Open Products Facts, UPCitemdb, or Wikidata.</li>
+          <li>If you sign in and enable sync, account credentials and selected favorites/history are processed by Supabase Auth and Supabase database services.</li>
+          <li>If you submit a product contribution, submitted product details and any chosen label image are sent to the Clean Products Supabase backend for moderation and publication.</li>
+          <li>If you buy premium or link an account, Apple or Google and RevenueCat process purchase/entitlement information and the custom RevenueCat user ID needed to complete, restore, and associate the transaction.</li>
+          <li>When RevenueCat ad monetization is enabled, RevenueCat may receive ad event metadata such as format, placement, ad unit, impression identifier, currency, and revenue only when the RevenueCat identity is verified, UMP allows ad requests, and optional app analytics consent is enabled. This attribution does not grant personalized-ad consent.</li>
+        </ul>
+
+        <h2 id="analytics-ads">Optional analytics, advertising, and crash reports</h2>
+        <ul>
+          <li>Anonymous product and feature events are sent to PostHog only after you opt into analytics. Analytics is disabled by default.</li>
+          <li>Google AdMob may process device advertising information to serve ads. Google UMP handles regional purposes/vendor consent; the app preference can further force contextual ads. Personalized ads require applicable UMP permission, the app preference, and iOS tracking permission when required. Premium users do not receive ads.</li>
+          <li>If configured for a release, Sentry receives anonymous crash diagnostics. Crash events are sent without account identity.</li>
+        </ul>
+
+        <h2 id="deletion">Your choices and deletion</h2>
+        <ul>
+          <li>Disable analytics or force contextual ads in Settings. Use Google's ad privacy choices entry point when it is shown.</li>
+          <li>Delete favorites, clear history, and delete your optional account from in-app Settings.</li>
+          <li>Synced account data is removed after account deletion. Local data is removed when cleared or when the app is uninstalled.</li>
+        </ul>
+
+        <h2 id="children">Children</h2>
+        <p>The app is not directed at children under 16 and we do not knowingly collect their data.</p>
+
+        <h2 id="contact">Contact</h2>
+        <p>Questions or deletion requests: email <a href="mailto:cleanproducts@faintechsolutions.com">cleanproducts@faintechsolutions.com</a>.</p>
+
+        <h2 id="disclaimer">Disclaimer</h2>
+        <p>Clean Products provides educational information, not medical advice. Always read the actual product label and consult a professional for health decisions.</p>
+      </article>
+
+      <aside class="toc" aria-label="On this page">
+        <div class="toc__title">Contents</div>
+        <ul>
+          <li><a href="#on-device">Data stored on device</a></li>
+          <li><a href="#services">Data sent to services</a></li>
+          <li><a href="#analytics-ads">Analytics, ads &amp; crashes</a></li>
+          <li><a href="#deletion">Choices &amp; deletion</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#disclaimer">Disclaimer</a></li>
+        </ul>
+      </aside>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M8 20c4-10 12-12 16-12-2 6-4 12-10 14-4 1-6-0.5-6-2z" fill="#f8f5ee"/></svg>
+            </span>
+            <span>Clean Products</span>
+          </a>
+          <p>Unified barcode and label scanner for food, cosmetics, household cleaners, and pet food. Every 0–100 deduction cited to a public source.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="/">Overview &amp; Score Explorer</a></li>
+            <li><a href="/methodology.html">0–100 Scoring Methodology</a></li>
+            <li><a href="https://apps.apple.com/app/id6784699313">iOS App Store</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=ro.faintechsolutions.cleanproducts">Google Play Store</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Comparisons</h3>
+          <ul>
+            <li><a href="/vs-yuka.html">Clean Products vs Yuka</a></li>
+            <li><a href="/vs-inci-beauty.html">Clean Products vs INCI Beauty</a></li>
+            <li><a href="/vs-think-dirty.html">Clean Products vs Think Dirty &amp; EWG</a></li>
+            <li><a href="/llms.txt">AI &amp; Research Summary (llms.txt)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Trust &amp; Legal</h3>
+          <ul>
+            <li><a href="/support.html">Support &amp; Help</a></li>
+            <li><a href="/privacy.html" aria-current="page">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="mailto:cleanproducts@faintechsolutions.com">Contact Email</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 FainTech Solutions · Clean Products</span>
+        <span>Educational information only, not medical advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean Score Methodology (v0.5.6) — How Clean Products Scores Products</title>
+  <meta name="description" content="Complete 0–100 Clean Score methodology (rule engine v0.5.6): deterministic formula, regulatory authority tiers, domain filtering, Bayesian confidence, and cumulative routine exposure math.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://eduardg7.github.io/methodology.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c5544'/%3E%3Cpath d='M8 20c4-10 12-12 16-12-2 6-4 12-10 14-4 1-6-0.5-6-2z' fill='%23f8f5ee'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="https://eduardg7.github.io/og-image.png">
+  <meta name="theme-color" content="#2c5544">
+
+  <meta property="og:title" content="Clean Score Methodology (v0.5.6) — Clean Products">
+  <meta property="og:description" content="How Clean Products calculates deterministic 0–100 scores across food, cosmetics, household cleaners, and pet food with cited regulatory sources.">
+  <meta property="og:url" content="https://eduardg7.github.io/methodology.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://eduardg7.github.io/og-image.png">
+  <meta property="og:site_name" content="Clean Products">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Clean Products 0–100 Clean Score Methodology (Rule Engine v0.5.6)",
+        "description": "Deterministic scoring rules, source-authority tiers, domain provenance filters, Bayesian confidence calibration, and routine cumulative exposure analysis.",
+        "url": "https://eduardg7.github.io/methodology.html",
+        "datePublished": "2026-07-01",
+        "dateModified": "2026-12-14",
+        "author": {
+          "@type": "Organization",
+          "name": "Clean Products (FainTech Solutions)",
+          "url": "https://eduardg7.github.io/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "FainTech Solutions",
+          "url": "https://eduardg7.github.io/"
+        },
+        "inLanguage": "en",
+        "proficiencyLevel": "Beginner to Technical"
+      },
+      {
+        "@type": "HowTo",
+        "name": "How a 0–100 Clean Score Is Calculated",
+        "description": "Step-by-step deterministic calculation performed identically on-device and on the Clean Products scoring server.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Normalize and match label ingredients or food signals",
+            "text": "Tokenize the INCI or food ingredient text, fold accents, preserve chemical locants like 1,2-hexanediol, resolve E-numbers/CAS/INCI aliases, and apply OCR-resilient fuzzy matching when scanning photos."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Filter hazard provenance by product domain and market",
+            "text": "Drop workplace industrial GHS classifications on edible products so neat-substance handling codes never penalize dietary ingredients. Apply market-specific regulatory overlays (EU, UK, US, JP)."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Weight by source authority and de-duplicate per hazard kind",
+            "text": "Scale each hazard by its source-quality multiplier (Regulatory 1.10x, Peer-reviewed 1.00x, Industry 0.92x, Anecdotal 0.80x) and keep the strongest citation per HazardKind so two registries never double-count the same risk."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Apply category exposure multiplier, caps, certifications, and confidence calibration",
+            "text": "Multiply by category exposure context (up to 1.4x for sunscreen and baby care), cap single-ingredient deductions at 40 points, apply third-party certification bonuses (capped at +8), clamp to 0–100, and compute Bayesian confidence and data-freshness indicators."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eduardg7.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Methodology", "item": "https://eduardg7.github.io/methodology.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the same ingredient list always produce the same Clean Score?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Clean Products runs a pure, deterministic rule engine (currently v0.5.6) with zero random or hidden weights. Identical ingredients under the same market and rule version produce the exact same 0–100 score on-device and on the server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Clean Products exclude industrial GHS codes from food products?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GHS/CLP workplace classifications describe pure industrial chemicals at handling concentration—not dietary doses. Excluding industrial GHS prefixes on edible products prevents harmless ingredients such as baking soda (sodium bicarbonate) from receiving misleading sensitizer penalties."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when a product has incomplete or missing ingredient data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clean Products never invents a 100/100 score from missing data. Products without valid scorable signals display an explicit Insufficient Data state, and scored products display a Bayesian confidence interval and ingredient coverage ratio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the Clean Score medical or dermatological advice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Clean Scores are educational estimates derived from public regulatory and open-catalog data. Formulas change, and physical product packaging remains the authoritative source for allergies or medical needs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M8 20c4-10 12-12 16-12-2 6-4 12-10 14-4 1-6-0.5-6-2z" fill="#f8f5ee"/></svg>
+        </span>
+        <span>Clean Products</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="/methodology.html" aria-current="page">Methodology</a>
+        <a href="/vs-yuka.html">vs Yuka</a>
+        <a href="/vs-inci-beauty.html">vs INCI Beauty</a>
+        <a href="/vs-think-dirty.html">vs Think Dirty &amp; EWG</a>
+        <a href="/support.html">Support</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch color theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn--primary btn--compact btn--desktop" href="/#download">Get the App</a>
+        <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-nav" class="nav-drawer" aria-label="Mobile navigation" hidden>
+    <ul class="nav-drawer__list">
+      <li><a href="/">Home</a></li>
+      <li><a href="/methodology.html" aria-current="page">Methodology</a></li>
+      <li><a href="/vs-yuka.html">Clean Products vs Yuka</a></li>
+      <li><a href="/vs-inci-beauty.html">Clean Products vs INCI Beauty</a></li>
+      <li><a href="/vs-think-dirty.html">Clean Products vs Think Dirty &amp; EWG</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="/privacy.html">Privacy Policy</a></li>
+      <li><a href="/terms.html">Terms of Service</a></li>
+    </ul>
+    <div class="nav-drawer__cta">
+      <a class="btn btn--primary" href="https://apps.apple.com/app/id6784699313">Download on the App Store</a>
+      <a class="btn btn--secondary" href="https://play.google.com/store/apps/details?id=ro.faintechsolutions.cleanproducts">Get it on Google Play</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Methodology</li>
+          </ol>
+        </nav>
+        <h1>Clean Score Methodology</h1>
+        <p class="lead">Clean Products computes a deterministic 0–100 score for food, cosmetics, household cleaners, and pet food where every deduction traces to a named public regulatory or open-catalog source—running identically on-device and on our server.</p>
+        <div class="page-meta">
+          <span><strong>Rule engine:</strong> <span class="mono">v0.5.6</span></span>
+          <span><strong>App version:</strong> <span class="mono">v3.2.1</span></span>
+          <span><strong>Last updated:</strong> December 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container doc-layout">
+      <article class="prose">
+        <div class="tldr-box">
+          <h2>Summary for readers &amp; researchers</h2>
+          <p>Every Clean Score starts at <strong>100</strong> and subtracts cited penalties for ingredient hazards, ultra-processing, or regulatory restrictions, then adds bounded third-party certification credits (max <strong>+8</strong>) and clamps the result to <strong>0–100</strong>. The same ingredient list, market, and rule version always produce the identical score, paired with a Bayesian confidence interval and data-freshness timestamp.</p>
+        </div>
+
+        <h2 id="deterministic-formula">1. The deterministic 0–100 formula</h2>
+        <p>Unlike black-box scores that shift silently without explanation, Clean Products versions its scoring engine (<span class="mono">ruleVersionCurrent = "0.5.6"</span>). Every cached or stored score carries the exact rule version that produced it so historical results remain reproducible and stale cache rows are automatically invalidated when rules improve.</p>
+
+        <div class="formula-box" role="region" aria-label="Ingredient scoring formula">
+          score = clamp(100 &minus; &Sigma; min(40, rawHazardWeight(i) &times; categoryMultiplier) &times; concentrationProxy(i) + certificationBonus, 0, 100)
+          <small>Single-ingredient cap: 40 pts · Certification bonus cap: +8 pts · Strongest citation per HazardKind wins (no cross-registry double-counting).</small>
+        </div>
+
+        <div class="grade-strip" aria-label="Clean Score grade bands">
+          <div class="grade-band">
+            <div class="grade-band__bar" style="background: var(--grade-excellent)"></div>
+            <div class="grade-band__score">80–100</div>
+            <div class="grade-band__name">Excellent</div>
+            <div class="grade-band__desc">Minimal or no cited hazard deductions across available data.</div>
+          </div>
+          <div class="grade-band">
+            <div class="grade-band__bar" style="background: var(--grade-good)"></div>
+            <div class="grade-band__score">60–79</div>
+            <div class="grade-band__name">Good</div>
+            <div class="grade-band__desc">Minor or low-weight deductions; generally clean formula.</div>
+          </div>
+          <div class="grade-band">
+            <div class="grade-band__bar" style="background: var(--grade-fair)"></div>
+            <div class="grade-band__score">40–59</div>
+            <div class="grade-band__name">Fair</div>
+            <div class="grade-band__desc">Notable additives, allergens, or processing penalties cited.</div>
+          </div>
+          <div class="grade-band">
+            <div class="grade-band__bar" style="background: var(--grade-poor)"></div>
+            <div class="grade-band__score">20–39</div>
+            <div class="grade-band__name">Poor</div>
+            <div class="grade-band__desc">Multiple moderate/high-severity flags or restricted substances.</div>
+          </div>
+          <div class="grade-band">
+            <div class="grade-band__bar" style="background: var(--grade-bad)"></div>
+            <div class="grade-band__score">0–19</div>
+            <div class="grade-band__name">Avoid</div>
+            <div class="grade-band__desc">Severe cited hazards, market bans, or compounding deductions.</div>
+          </div>
+        </div>
+
+        <h2 id="authority-tiers">2. Source authority tiers &amp; de-duplication</h2>
+        <p>Not all hazard evidence carries equal weight. Before an ingredient deduction enters the formula, Clean Products multiplies its base hazard weight by a conservative source-quality multiplier and de-duplicates overlapping classifications per <span class="mono">HazardKind</span>.</p>
+
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Authority Tier</th>
+                <th>Multiplier</th>
+                <th>Representative Sources</th>
+                <th>Role in Scoring</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Tier 1 · Regulatory</th>
+                <td class="mono">1.10&times;</td>
+                <td>EU CosIng (Reg 1223/2009 Annexes II–VI), EU CMR (CLP Reg 1272/2008), FDA 21 CFR, EFSA/E-number rules, Taiwan TFDA, EPA SCIL</td>
+                <td>Highest authority. Prohibited/restricted market bans also enforce safety band caps.</td>
+              </tr>
+              <tr>
+                <th>Tier 2 · Peer-Reviewed</th>
+                <td class="mono">1.00&times;</td>
+                <td>PubChem CID-LCSS (GHS H-statements), Cosmetic Ingredient Review (CIR) public panel conclusions, open-literature dermatology papers</td>
+                <td>Baseline calibrated scientific evidence (e.g., comedogenic rabbit-ear &ge;4 &amp; Malassezia lipid studies).</td>
+              </tr>
+              <tr>
+                <th>Tier 3 · Industry</th>
+                <td class="mono">0.92&times;</td>
+                <td>Standardized industry assessments and technical safety disclosures</td>
+                <td>Moderately discounted relative to statutory regulators.</td>
+              </tr>
+              <tr>
+                <th>Tier 4 · Anecdotal / Secondary</th>
+                <td class="mono">0.80&times;</td>
+                <td>Secondary aggregators and lower-evidence watch lists</td>
+                <td>Discounted to prevent secondary lists from overpowering statutory safety assessments.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>No cross-registry double-counting:</strong> If both PubChem GHS and EU CosIng CMR flag the exact same molecule for the same <span class="mono">HazardKind</span> (for instance, reproductive toxicity), Clean Products takes the strongest weighted source for that kind rather than summing both rows. Distinct hazard kinds (for example, acute toxicity plus skin sensitization) still add independently because they represent separate toxicological endpoints.</p>
+
+        <h2 id="domain-filtering">3. Domain-aware provenance filtering &amp; exposure context</h2>
+        <p>A common failure in generic ingredient scanners is treating workplace chemical handling sheets as dietary toxicity. Clean Products explicitly filters hazard provenance by product domain and scales exposure by how a product contacts the body.</p>
+        <ul>
+          <li><strong>Edible domain guard (food, supplements, pet food):</strong> Workplace GHS/CLP classifications (<span class="mono">pubchem</span>, <span class="mono">ghs</span>, <span class="mono">wikidata</span>, <span class="mono">epa</span>) describe neat industrial substances in drums at handling concentration, not food doses. They are excluded from edible products so ordinary culinary ingredients such as sodium bicarbonate (baking soda) never receive misleading industrial sensitizer deductions.</li>
+          <li><strong>Category exposure multipliers:</strong> Leave-on products covering large skin areas or sensitive populations carry higher exposure multipliers than rinse-off washes:
+            <ul>
+              <li><span class="mono">sunscreen</span>, <span class="mono">baby-shampoo</span>, <span class="mono">baby-lotion</span>: <strong>1.4&times;</strong></li>
+              <li><span class="mono">toothpaste</span> (oral mucosa), <span class="mono">deodorant</span> (daily underarm occlusion): <strong>1.2&times;</strong></li>
+              <li>Standard categories: <strong>1.0&times;</strong></li>
+            </ul>
+          </li>
+          <li><strong>Concentration proxy:</strong> Because INCI and food labels list ingredients in descending order of weight, ingredients near the top of a formula carry higher weight than trace constituents below 1%—while severe bans and high-concern endocrine/CMR flags remain protected against under-counting.</li>
+        </ul>
+
+        <h2 id="food-scoring">4. Food scoring signals &amp; Additives-Only Lens</h2>
+        <p>When scoring packaged food with verified Open Food Facts signals, Clean Products combines transparent processing, nutrition, and additive rules—and offers an optional <strong>Additives-Only Lens</strong> so whole, single-ingredient foods (like extra-virgin olive oil, cheese, or nuts) are not unfairly penalized for natural fat content.</p>
+
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Food Signal</th>
+                <th>Source</th>
+                <th>Deterministic Deduction</th>
+                <th>Additives-Only Lens</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>NOVA Processing Group</th>
+                <td>NOVA (Unicamp)</td>
+                <td class="mono">Group 1: 0 · Group 2: -8 · Group 3: -20 · Group 4: -35</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <th>Nutri-Score (EU / UK markets)</th>
+                <td>Sant&eacute; Publique France</td>
+                <td class="mono">A: 0 · B: -5 · C: -10 · D: -18 · E: -25</td>
+                <td>Omitted</td>
+              </tr>
+              <tr>
+                <th>Food Additives (E-numbers)</th>
+                <td>Clean Products Additive Catalog</td>
+                <td class="mono">Up to -6 per flagged additive (pool cap -25)</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <th>Eco-Score</th>
+                <td>ADEME / Score Life</td>
+                <td class="mono">A: 0 · B: -6 · C: -12 · D: -18 · E: -24</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <th>Nutrient Level Flags</th>
+                <td>Open Food Facts Nutrient Levels</td>
+                <td class="mono">Moderate: -3 · High: -6 (pool cap -12)</td>
+                <td>Omitted</td>
+              </tr>
+              <tr>
+                <th>Third-Party Certifications</th>
+                <td>Verified Label Tags</td>
+                <td class="mono">Organic +5 · Vegan/Cruelty-Free +3 · Gluten-Free +2 · Fair Trade/B Corp +2 (cap +8)</td>
+                <td>Included</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Zero fake 100s on missing data:</strong> If a food product carries only sentinel values (e.g., <span class="mono">nutriScore = "unknown"</span>, <span class="mono">novaGroup = 0</span>, or exclusively benign additives like citric acid with no other signals), Clean Products refuses to emit a misleading 100/100 and falls back to ingredient parsing or an explicit <strong>Insufficient Data</strong> state.</p>
+
+        <h2 id="confidence-and-routine">5. Bayesian confidence, freshness &amp; routine exposure</h2>
+        <p>Beyond the individual product score, Clean Products layers four deterministic, on-device enterprise analysis engines that never require cloud lock-in:</p>
+        <ol>
+          <li><strong>Bayesian Confidence &amp; Freshness Calibration:</strong> Combines matched-ingredient coverage ratio, source authority tier density, and record age (last-verified date) into a calibrated score interval (e.g., <span class="mono">94% confidence · &plusmn;3 pts</span>) so shoppers immediately see whether a score rests on a complete verified label or sparse metadata.</li>
+          <li><strong>Cumulative Routine Exposure &amp; Chemical Conflict Engine:</strong> Evaluates multi-product daily routines across dermal leave-on, rinse-off, and oral exposure routes. Detects duplicate ingredient stacking (parabens, sulfates, fragrance allergens, preservatives across 2+ items) and flags active chemical incompatibilities—such as retinoids paired with AHA/BHA exfoliants or benzoyl peroxide, or vitamin C paired with copper peptides—with severity and references.</li>
+          <li><strong>Pareto-Optimal Cleaner Swaps &amp; Pantry Lift:</strong> Ranks cleaner alternatives that simultaneously optimize Clean Score improvement, user allergen/dietary/pet constraints, confidence level, and category fit, and projects the exact household score lift before you shop.</li>
+          <li><strong>OCR-Resilient Fuzzy INCI Resolution:</strong> Combines accent folding, chemical-locant preservation (<span class="mono">1,2-hexanediol</span>), Colour Index normalization, and Damerau-Levenshtein / n-gram fuzzy matching so photographed labels on curved bottles still match canonical regulatory hazards accurately.</li>
+        </ol>
+
+        <h2 id="data-sources">6. Public data sources &amp; provenance</h2>
+        <p>Clean Products relies on free, auditable public catalogs and regulatory registries rather than opaque brand-submitted ratings:</p>
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Sources Used</th>
+                <th>License / Provenance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Product Catalogs</th>
+                <td>Open Food Facts, Open Beauty Facts, Open Pet Food Facts, Open Products Facts, USDA FoodData Central, NIH DailyMed SPL, NIH DSLD, Wikidata GTIN</td>
+                <td>ODbL, Public Domain (US Gov), CC0</td>
+              </tr>
+              <tr>
+                <th>Cosmetics &amp; Chemical Hazards</th>
+                <td>EU CosIng (~32k INCI + Annexes II–VI &amp; EU CMR), PubChem CID-LCSS (GHS), CIR public panel conclusions, EPA SCIL, FDA 21 CFR, Taiwan TFDA</td>
+                <td>MIT mirror, Public Domain, Official Regulatory Extracts</td>
+              </tr>
+              <tr>
+                <th>Food &amp; Dermatology Signals</th>
+                <td>NOVA classification, Nutri-Score, Eco-Score, curated Food Additive E-number catalog, open-literature comedogenic &amp; Malassezia papers</td>
+                <td>Published academic &amp; public-health frameworks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="limitations">7. Explicit scope &amp; limitations</h2>
+        <ul>
+          <li><strong>Educational, not medical advice:</strong> Clean Scores summarize public regulatory and open-catalog signals to support informed everyday choices. They are not medical, nutritional, veterinary, or dermatological diagnoses.</li>
+          <li><strong>Physical packaging is ground truth:</strong> Manufacturers reformulate products without always changing barcodes. Always inspect the physical label for allergies, intolerances, pregnancy restrictions, or pet sensitivities.</li>
+          <li><strong>User personalization never alters the base score:</strong> Household allergen, dietary, and pet profiles apply as a transparent overlay on top of the objective 0–100 score so you can see both the universal rating and your personal flags.</li>
+        </ul>
+
+        <h2 id="faq">Methodology FAQ</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>Does the same ingredient list always produce the same Clean Score?</span>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="faq-item__body">
+              <p>Yes. The scoring engine (<span class="mono">cp_scoring v0.5.6</span>) is pure and deterministic. Given the same catalog, ingredient text, and market rules, it produces the exact same score on iOS, Android, and our server ingest pipeline.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Can brands pay to change or hide their Clean Score?</span>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="faq-item__body">
+              <p>No. Clean Products does not sell score overrides, sponsored rankings, or paid product placements. If a manufacturer reformulates a product, anyone can submit an outdated-data report for moderation against updated label photography.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Why does Clean Products show an Insufficient Data state on some barcodes?</span>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="faq-item__body">
+              <p>If public catalogs have a product name but no verified ingredient list or scorable signals, emitting 100/100 would mislead shoppers. Instead, Clean Products displays an explicit Insufficient Data state and lets you photograph the label via on-device OCR for an immediate cited score.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <aside class="toc" aria-label="On this page">
+        <div class="toc__title">On this page</div>
+        <ul>
+          <li><a href="#deterministic-formula">1. Deterministic formula</a></li>
+          <li><a href="#authority-tiers">2. Authority tiers</a></li>
+          <li><a href="#domain-filtering">3. Domain &amp; exposure context</a></li>
+          <li><a href="#food-scoring">4. Food signals &amp; lens</a></li>
+          <li><a href="#confidence-and-routine">5. Confidence &amp; routine math</a></li>
+          <li><a href="#data-sources">6. Public data sources</a></li>
+          <li><a href="#limitations">7. Scope &amp; limitations</a></li>
+          <li><a href="#faq">Methodology FAQ</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>See cited scores in the aisle</h2>
+            <p>Core barcode scanning, label OCR, and product search are free on iOS and Android—no account required.</p>
+          </div>
+          <div class="store-cta-group">
+            <a class="store-btn store-btn--primary" href="https://apps.apple.com/app/id6784699313">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"/></svg>
+              <span class="store-btn__text"><span class="store-btn__sub">Download on the</span><span class="store-btn__label">App Store</span></span>
+            </a>
+            <a class="store-btn store-btn--outline" href="https://play.google.com/store/apps/details?id=ro.faintechsolutions.cleanproducts">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024a1.5 1.5 0 0 1 .61-1.21zm11.24 11.24l2.79 2.79-11.33 6.45 8.54-9.24zm3.95-2.25l2.31 1.32c.83.47.83 1.29 0 1.76l-2.31 1.32-3.05-3.05 3.05-3.05zM6.31 1.706l11.33 6.45-2.79 2.79-8.54-9.24z"/></svg>
+              <span class="store-btn__text"><span class="store-btn__sub">Get it on</span><span class="store-btn__label">Google Play</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M8 20c4-10 12-12 16-12-2 6-4 12-10 14-4 1-6-0.5-6-2z" fill="#f8f5ee"/></svg>
+            </span>
+            <span>Clean Products</span>
+          </a>
+          <p>Unified barcode and label scanner for food, cosmetics, household cleaners, and pet food. Every 0–100 deduction cited to a public source. Educational information only, not medical advice.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="/">Overview &amp; Score Explorer</a></li>
+            <li><a href="/methodology.html">0–100 Scoring Methodology</a></li>
+            <li><a href="https://apps.apple.com/app/id6784699313">iOS App Store</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=ro.faintechsolutions.cleanproducts">Google Play Store</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Comparisons</h3>
+          <ul>
+            <li><a href="/vs-yuka.html">Clean Products vs Yuka</a></li>
+            <li><a href="/vs-inci-beauty.html">Clean Products vs INCI Beauty</a></li>
+            <li><a href="/vs-think-dirty.html">Clean Products vs Think Dirty &amp; EWG</a></li>
+            <li><a href="/llms.txt">AI &amp; Research Summary (llms.txt)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Trust &amp; Legal</h3>
+          <ul>
+            <li><a href="/support.html">Support &amp; Help</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="mailto:cleanproducts@faintechsolutions.com">Contact Email</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 FainTech Solutions · Clean Products v3.2.1 (Rule Engine v0.5.6)</span>
+        <span>Scores are educational estimates. Always check the physical label.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

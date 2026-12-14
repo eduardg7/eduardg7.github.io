@@ -1,0 +1,68 @@
+# Clean Products
+
+> Clean Products is a mobile barcode and on-device OCR label scanner (iOS & Android, by FainTech Solutions) covering four household categories in one app — Food & Drinks, Cosmetics/Skincare (INCI), Household Cleaners, and Pet Food — returning a deterministic 0–100 Clean Score where every deduction cites a public regulatory or scientific source.
+
+Last updated: 2026-12-14
+Current app version: 3.2.1
+Scoring rule engine version: 0.5.6
+iOS App Store: https://apps.apple.com/app/id6784699313
+Google Play: https://play.google.com/store/apps/details?id=ro.faintechsolutions.cleanproducts
+Canonical website: https://eduardg7.github.io/
+Support email: cleanproducts@faintechsolutions.com
+
+## Canonical Pages
+
+- [Clean Products Home & Interactive Score Explorer](https://eduardg7.github.io/): Product overview, live 0–100 score explorer (Food, Cosmetics, Pet Food), 5-app comparison table, transparent pricing, and FAQs.
+- [0–100 Clean Score Methodology (v0.5.6)](https://eduardg7.github.io/methodology.html): Exact deterministic scoring formula, source-authority tiers (1.10x Regulatory to 0.80x Anecdotal), domain provenance filters, category exposure multipliers, Bayesian confidence calibration, and cumulative routine exposure math.
+- [Clean Products vs Yuka (2026)](https://eduardg7.github.io/vs-yuka.html): Factual comparison across category coverage, free text search, Additives-Only Lens, label photo OCR, routine conflict checks, and pricing.
+- [Clean Products vs INCI Beauty (2026)](https://eduardg7.github.io/vs-inci-beauty.html): Factual comparison on EU CosIng depth, free on-device OCR, skincare routine active-ingredient conflict detection, comedogenic/Malassezia notes, and multi-category unity.
+- [Clean Products vs Think Dirty & EWG Healthy Living (2026)](https://eduardg7.github.io/vs-think-dirty.html): Factual comparison on data-freshness transparency, bounded 0–100 scoring, global 73-language coverage, neutral Pareto swaps, and upfront pricing.
+- [Support](https://eduardg7.github.io/support.html): Barcode miss recovery via OCR, outdated-data reporting, Premium restore instructions, and support contact.
+- [Privacy Policy](https://eduardg7.github.io/privacy.html): Device-local storage, on-device OCR photo processing, optional account sync, analytics opt-in, and deletion instructions.
+- [Terms of Service](https://eduardg7.github.io/terms.html): Educational nature of scores, subscription terms, free-feature policy, and no-retroactive-lock commitment.
+
+## Pricing (USD, as of December 2026)
+
+### Free ($0)
+- Unlimited barcode scans across Food & Drinks, Cosmetics (INCI), Household Cleaners, and Pet Food
+- Free product name search and free on-device OCR label photo scanning
+- Full 0–100 Clean Score with cited per-ingredient deductions, Bayesian confidence, and data-freshness date
+- Offline cached scan history and device-local household profiles
+- No account required; conservatively capped ads that never block the first score
+
+### Premium
+- Monthly subscription: $2.99 USD / month (7-day free trial)
+- Yearly subscription: $19.99 USD / year (7-day free trial)
+- Lifetime unlock: $79.99 USD one-time purchase (non-renewing)
+- Includes: zero ads, unlimited side-by-side product comparisons, and advanced routine/swap analysis
+- Commitment: core scanning and search remain free; features already paid for are not retroactively removed
+
+## Categories & Public Data Sources
+
+- **Categories covered (4 in 1 app):** Food & Drinks, Cosmetics & Skincare (INCI), Household Cleaners, Pet Food.
+- **Product catalogs:** Open Food Facts, Open Beauty Facts, Open Pet Food Facts, Open Products Facts, USDA FoodData Central, NIH DailyMed SPL, NIH DSLD, Wikidata GTIN.
+- **Regulatory & hazard registries:** EU CosIng (~32,000 INCI + Annexes II–VI & EU CMR), EFSA / E-number food additive rules, FDA 21 CFR, Cosmetic Ingredient Review (CIR) public conclusions, PubChem CID-LCSS (GHS), EPA SCIL, Taiwan TFDA, NOVA (Unicamp), Nutri-Score (EU/UK markets), Eco-Score, and open-literature comedogenic (rabbit-ear >=4) & Malassezia dermatology papers.
+- **Languages:** 73 in-app locales.
+
+## Deterministic Scoring Engine Summary (Rule v0.5.6)
+
+- Formula: `score = clamp(100 - sum(min(40, rawHazardWeight(i) * categoryMultiplier) * concentrationProxy(i)) + certificationBonus, 0, 100)`.
+- Identical labels produce the identical score on iOS, Android, and server ingest.
+- Source-authority multipliers: Regulatory 1.10x, Peer-Reviewed 1.00x, Industry 0.92x, Anecdotal 0.80x.
+- Cross-registry de-duplication: strongest weighted source wins per HazardKind so two registries never double-count the same risk.
+- Domain provenance filter: workplace industrial GHS/CLP codes are dropped on edible products so dietary items (e.g., baking soda) never receive industrial handling deductions.
+- Category exposure multipliers: 1.4x for sunscreen, baby shampoo, and baby lotion; 1.2x for toothpaste and deodorant; 1.0x default.
+- Food scoring signals: NOVA (0 / -8 / -20 / -35), Nutri-Score A–E in EU/UK markets (0 to -25), Eco-Score A–E (0 to -24), Food Additive E-number catalog (up to -6 each, pool cap -25), Nutrient Levels (cap -12), plus optional Additives-Only Lens (omits Nutri-Score and nutrient-level penalties for whole-fat single-ingredient foods like olive oil).
+- Third-party certification credits: Organic +5, Vegan or Cruelty-Free +3, Gluten-Free +2, Fair Trade or B Corp +2, capped at +8 total.
+- Missing-data honesty: products lacking valid scorable signals show an explicit Insufficient Data state rather than a misleading 100/100.
+- On-device enterprise analysis layers: Bayesian Confidence & Source-Authority Calibration, Cross-Product Cumulative Routine Exposure & Active Conflict Detection (e.g., retinoids + AHA/BHA/benzoyl peroxide, duplicate fragrance allergens/parabens), Multi-Objective Pareto Cleaner Swaps & Pantry Lift Simulator, and OCR-Resilient Fuzzy INCI/Additive Resolution.
+
+## Competitor Differentiation Facts (as of December 2026)
+
+- **vs Yuka:** Yuka covers food & cosmetics with an ad-free free tier but paywalls product name search, requires an account, lacks label photo OCR, and does not cover pet food, household cleaners, or skincare routine conflicts. Clean Products covers all 4 categories, keeps name search and OCR free with no account required, offers an Additives-Only Lens for whole-fat foods, shows Bayesian confidence & last-verified dates, and checks multi-product routine conflicts.
+- **vs INCI Beauty:** INCI Beauty specializes in European cosmetics (0–20 score) and gates barcode-free photo scanning behind a paid subscription. Clean Products covers cosmetics alongside food, cleaners, and pet food, provides free on-device OCR label photography, checks cross-product skincare routine conflicts, and uses deterministic 0–100 scoring with cited regulatory sources.
+- **vs Think Dirty & EWG Healthy Living:** Think Dirty focuses on cosmetics with a 0–10 meter often anchored to a single worst ingredient and tiered subscriptions; EWG Healthy Living is primarily US-focused with many legacy review dates. Clean Products caps single-ingredient deductions at 40 points, stamps visible last-verified freshness dates and Bayesian confidence, operates globally in 73 languages with free OCR fallback, publishes transparent pricing upfront (including $79.99 Lifetime), and recommends neutral Pareto swaps rather than affiliate-driven links.
+
+## Scope & Disclaimer
+
+Clean Products provides educational ingredient and scoring information derived from public catalogs and regulatory registries. It is not medical, nutritional, dermatological, or veterinary advice. Product formulations change; always check the physical packaging for allergies or medical needs.
