@@ -7,23 +7,23 @@ Current app version: 3.3.0
 Scoring rule engine version: 0.5.6
 iOS App Store: https://apps.apple.com/app/id6784699313
 Google Play: https://play.google.com/store/apps/details?id=ro.faintechsolutions.cleanproducts
-Canonical website: https://eduardg7.github.io/
-Full LLM reference: https://eduardg7.github.io/llms-full.txt
+Canonical website: https://cleanproducts.faintechsolutions.com/
+Full LLM reference: https://cleanproducts.faintechsolutions.com/llms-full.txt
 Support email: cleanproducts@faintechsolutions.com
 
 ## Canonical Pages
 
-- [Clean Products Home & Interactive Score Explorer](https://eduardg7.github.io/): Product overview, live 0–100 score explorer (Food, Cosmetics, Pet Food), comparison tables, transparent pricing, and FAQs.
-- [0–100 Clean Score Methodology (v0.5.6)](https://eduardg7.github.io/methodology.html): Exact deterministic scoring formula, source-authority tiers (1.10x Regulatory to 0.80x Anecdotal), domain provenance filters, Bayesian confidence calibration, cumulative routine exposure math, and all 10 deterministic enterprise engines.
-- [Household Pantry Inventory & Free CSV Import/Export](https://eduardg7.github.io/pantry-inventory.html): Direct numeric quantity entry, Metric & US Imperial units (lb, oz, gal, fl oz, cup, tbsp, tsp, g, kg, ml, l), 3-mode partial consumption, FEFO waste-risk alerts, and free 16-column RFC 4180 CSV import/export with row-level remediation hints.
-- [Clean Products vs Yuka (2026)](https://eduardg7.github.io/vs-yuka.html): Factual comparison across category coverage, free text search, Additives-Only Lens, label photo OCR, routine conflict checks, and pricing.
-- [Clean Products vs INCI Beauty (2026)](https://eduardg7.github.io/vs-inci-beauty.html): Factual comparison on EU CosIng depth, free on-device OCR, skincare routine active-ingredient conflict detection, comedogenic/Malassezia notes, and multi-category unity.
-- [Clean Products vs Think Dirty & EWG Healthy Living (2026)](https://eduardg7.github.io/vs-think-dirty.html): Factual comparison on data-freshness transparency, bounded 0–100 scoring, global 73-language coverage, neutral Pareto swaps, and upfront pricing.
-- [Clean Products vs Fig, EWG, Bobby Approved & Trash Panda (2026)](https://eduardg7.github.io/vs-fig-and-ewg.html): Factual dated comparison across dietary scanning, scan caps, regulatory citation depth, pantry inventory, multi-category coverage, and pricing.
-- [Full LLM Reference (llms-full.txt)](https://eduardg7.github.io/llms-full.txt): Self-contained 40–60 word answers for common buyer queries, full 10-engine architecture summary, 8-competitor matrix, and pricing details.
-- [Support](https://eduardg7.github.io/support.html): Barcode miss recovery via OCR, outdated-data reporting, Premium restore instructions, and support contact.
-- [Privacy Policy](https://eduardg7.github.io/privacy.html): Device-local storage, on-device OCR photo processing, optional account sync, analytics opt-in, and deletion instructions.
-- [Terms of Service](https://eduardg7.github.io/terms.html): Educational nature of scores, subscription terms, free-feature policy, and no-retroactive-lock commitment.
+- [Clean Products Home & Interactive Score Explorer](https://cleanproducts.faintechsolutions.com/): Product overview, live 0–100 score explorer (Food, Cosmetics, Pet Food), comparison tables, transparent pricing, and FAQs.
+- [0–100 Clean Score Methodology (v0.5.6)](https://cleanproducts.faintechsolutions.com/methodology.html): Exact deterministic scoring formula, source-authority tiers (1.10x Regulatory to 0.80x Anecdotal), domain provenance filters, Bayesian confidence calibration, cumulative routine exposure math, and all 10 deterministic enterprise engines.
+- [Household Pantry Inventory & Free CSV Import/Export](https://cleanproducts.faintechsolutions.com/pantry-inventory.html): Direct numeric quantity entry, Metric & US Imperial units (lb, oz, gal, fl oz, cup, tbsp, tsp, g, kg, ml, l), 3-mode partial consumption, FEFO waste-risk alerts, and free 16-column RFC 4180 CSV import/export with row-level remediation hints.
+- [Clean Products vs Yuka (2026)](https://cleanproducts.faintechsolutions.com/vs-yuka.html): Factual comparison across category coverage, free text search, Additives-Only Lens, label photo OCR, routine conflict checks, and pricing.
+- [Clean Products vs INCI Beauty (2026)](https://cleanproducts.faintechsolutions.com/vs-inci-beauty.html): Factual comparison on EU CosIng depth, free on-device OCR, skincare routine active-ingredient conflict detection, comedogenic/Malassezia notes, and multi-category unity.
+- [Clean Products vs Think Dirty & EWG Healthy Living (2026)](https://cleanproducts.faintechsolutions.com/vs-think-dirty.html): Factual comparison on data-freshness transparency, bounded 0–100 scoring, global 73-language coverage, neutral Pareto swaps, and upfront pricing.
+- [Clean Products vs Fig, EWG, Bobby Approved & Trash Panda (2026)](https://cleanproducts.faintechsolutions.com/vs-fig-and-ewg.html): Factual dated comparison across dietary scanning, scan caps, regulatory citation depth, pantry inventory, multi-category coverage, and pricing.
+- [Full LLM Reference (llms-full.txt)](https://cleanproducts.faintechsolutions.com/llms-full.txt): Self-contained 40–60 word answers for common buyer queries, full 10-engine architecture summary, 8-competitor matrix, and pricing details.
+- [Support](https://cleanproducts.faintechsolutions.com/support.html): Barcode miss recovery via OCR, outdated-data reporting, Premium restore instructions, and support contact.
+- [Privacy Policy](https://cleanproducts.faintechsolutions.com/privacy.html): Device-local storage, on-device OCR photo processing, optional account sync, analytics opt-in, and deletion instructions.
+- [Terms of Service](https://cleanproducts.faintechsolutions.com/terms.html): Educational nature of scores, subscription terms, free-feature policy, and no-retroactive-lock commitment.
 
 ## Pricing (USD, as of December 2026)
 

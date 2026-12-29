@@ -8,7 +8,7 @@ Scoring rule engine version: 0.5.6
 Bundle ID / Package: ro.faintechsolutions.cleanProducts / ro.faintechsolutions.cleanproducts
 iOS App Store: https://apps.apple.com/app/id6784699313
 Google Play: https://play.google.com/store/apps/details?id=ro.faintechsolutions.cleanproducts
-Website: https://eduardg7.github.io/
+Website: https://cleanproducts.faintechsolutions.com/
 Support: cleanproducts@faintechsolutions.com
 
 ---

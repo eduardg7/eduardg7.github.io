@@ -1,7 +1,7 @@
 # Clean Products robots.txt
 # Welcomes standard search engines and AI search / retrieval crawlers.
-# Machine-readable AI overview: https://eduardg7.github.io/llms.txt
-# Full AI reference: https://eduardg7.github.io/llms-full.txt
+# Machine-readable AI overview: https://cleanproducts.faintechsolutions.com/llms.txt
+# Full AI reference: https://cleanproducts.faintechsolutions.com/llms-full.txt
 
 User-agent: *
 Allow: /
@@ -33,4 +33,4 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
-Sitemap: https://eduardg7.github.io/sitemap.xml
+Sitemap: https://cleanproducts.faintechsolutions.com/sitemap.xml
