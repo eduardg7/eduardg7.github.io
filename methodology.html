@@ -35,7 +35,7 @@
         "description": "Deterministic scoring rules, source-authority tiers, domain provenance filters, Bayesian confidence calibration, and routine cumulative exposure analysis.",
         "url": "https://eduardg7.github.io/methodology.html",
         "datePublished": "2026-07-01",
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-29",
         "author": {
           "@type": "Organization",
           "name": "Clean Products (FainTech Solutions)",
@@ -361,12 +361,18 @@
         <p><strong>Zero fake 100s on missing data:</strong> If a food product carries only sentinel values (e.g., <span class="mono">nutriScore = "unknown"</span>, <span class="mono">novaGroup = 0</span>, or exclusively benign additives like citric acid with no other signals), Clean Products refuses to emit a misleading 100/100 and falls back to ingredient parsing or an explicit <strong>Insufficient Data</strong> state.</p>
 
         <h2 id="confidence-and-routine">5. Bayesian confidence, freshness &amp; routine exposure</h2>
-        <p>Beyond the individual product score, Clean Products layers four deterministic, on-device enterprise analysis engines that never require cloud lock-in:</p>
+        <p>Beyond the individual product score, Clean Products layers ten deterministic, pure-Dart, on-device enterprise engines that never require cloud lock-in:</p>
         <ol>
           <li><strong>Bayesian Confidence &amp; Freshness Calibration:</strong> Combines matched-ingredient coverage ratio, source authority tier density, and record age (last-verified date) into a calibrated score interval (e.g., <span class="mono">94% confidence · &plusmn;3 pts</span>) so shoppers immediately see whether a score rests on a complete verified label or sparse metadata.</li>
           <li><strong>Cumulative Routine Exposure &amp; Chemical Conflict Engine:</strong> Evaluates multi-product daily routines across dermal leave-on, rinse-off, and oral exposure routes. Detects duplicate ingredient stacking (parabens, sulfates, fragrance allergens, preservatives across 2+ items) and flags active chemical incompatibilities—such as retinoids paired with AHA/BHA exfoliants or benzoyl peroxide, or vitamin C paired with copper peptides—with severity and references.</li>
           <li><strong>Pareto-Optimal Cleaner Swaps &amp; Pantry Lift:</strong> Ranks cleaner alternatives that simultaneously optimize Clean Score improvement, user allergen/dietary/pet constraints, confidence level, and category fit, and projects the exact household score lift before you shop.</li>
           <li><strong>OCR-Resilient Fuzzy INCI Resolution:</strong> Combines accent folding, chemical-locant preservation (<span class="mono">1,2-hexanediol</span>), Colour Index normalization, and Damerau-Levenshtein / n-gram fuzzy matching so photographed labels on curved bottles still match canonical regulatory hazards accurately.</li>
+          <li><strong>Hierarchical Taxonomy Classifier (Anti-Beverage Guard):</strong> Multi-signal weighted log-odds/Naive-Bayes and phrase n-gram classifier with OFF/USDA tag normalization and explicit anti-beverage ingredient suppression so solid foods containing water (such as lentils, refried beans, or soups) and cosmetics never get misclassified as beverages.</li>
+          <li><strong>Inventory Forecast Engine (EWMA + Croston/SBA):</strong> Blends exponential smoothing and intermittent-demand burn rates to simulate fractional depletion, compute FEFO waste-risk scores (<span class="mono">0&ndash;100</span>), estimate potential spoilage cost, rank a <em>Use First</em> priority queue, and compute reorder points.</li>
+          <li><strong>Product Entity Matcher:</strong> Combines Okapi BM25, Damerau-Levenshtein, Jaro-Winkler, and NIST-normalized package-size/unit similarity for noisy photo-plus-description matching and Union-Find CSV deduplication.</li>
+          <li><strong>OCR ROVER Consensus:</strong> NIST ROVER-style multi-frame token alignment and confidence-weighted consensus voting with homoglyph tie-breaking and multilingual header normalization (EN, RO, FR, DE, ES, IT) plus trailing advisory splits.</li>
+          <li><strong>Product Record Fusion Engine:</strong> Merges partial catalog hits using source-reliability weights, Reciprocal Rank Fusion (RRF), and cross-source conflict detection so name-only and ingredient-only records combine into one scorable product instead of degrading to Insufficient Data.</li>
+          <li><strong>Score Explainability Engine:</strong> Computes exact/proportional Shapley and leave-one-out counterfactual score deltas per flagged ingredient, INCI/FDA positional concentration tiers, and <span class="mono">[low, point, high]</span> score uncertainty intervals.</li>
         </ol>
 
         <h2 id="data-sources">6. Public data sources &amp; provenance</h2>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Household Pantry Inventory &amp; Free CSV Export — Clean Products</title>
+  <meta name="description" content="Manage household grocery inventory with direct numeric entry, Metric &amp; US Imperial units (lb, oz, gal, fl oz), partial consumption by %/weight/servings, Receipt Bulk Import, Opened-Date/PAO expiry, Use-First Meals, Household Pantry Sync, shrinkflation checks, and free 16-column CSV import/export.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://eduardg7.github.io/pantry-inventory.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c5544'/%3E%3Cpath d='M8 20c4-10 12-12 16-12-2 6-4 12-10 14-4 1-6-0.5-6-2z' fill='%23f8f5ee'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="https://eduardg7.github.io/og-image.png">
+  <meta name="theme-color" content="#2c5544">
+
+  <meta property="og:title" content="Household Pantry Inventory &amp; Free CSV Import/Export — Clean Products">
+  <meta property="og:description" content="Track groceries with direct numeric keyboard entry, pounds/ounces/gallons/fluid ounces, partial consumption, expiry alerts, and free 16-column CSV export.">
+  <meta property="og:url" content="https://eduardg7.github.io/pantry-inventory.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://eduardg7.github.io/og-image.png">
+  <meta property="og:site_name" content="Clean Products">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Household Pantry Inventory & Free CSV Import/Export — Clean Products",
+        "description": "Free household pantry inventory tracker inside Clean Products featuring direct numeric entry, Metric and US Imperial units, 3-mode partial consumption, waste-risk forecasting, and 16-column RFC 4180 CSV import/export.",
+        "url": "https://eduardg7.github.io/pantry-inventory.html",
+        "dateModified": "2026-12-29",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Clean Products Pantry Inventory",
+        "operatingSystem": "iOS, Android",
+        "applicationCategory": "LifestyleApplication",
+        "softwareVersion": "3.3.0",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Included free without a subscription."
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eduardg7.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Pantry Inventory & CSV", "item": "https://eduardg7.github.io/pantry-inventory.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is CSV import and export free in Clean Products?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Both RFC 4180 CSV export and import are free without a subscription. Exports include 16 columns covering barcodes, storage locations, package sizes, purchase and expiry dates, prices, currencies, and notes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Clean Products support pounds, ounces, gallons, and fluid ounces?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Clean Products supports exact NIST conversions across Metric (g, kg, ml, l) and US Imperial (oz, lb, fl oz, gal, cup, tbsp, tsp) units, plus count units (pcs, serving), and lets users toggle their preferred system in Settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does partial consumption tracking work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each pantry item supports three deduction modes: percentage of package (with quick 10%, 25%, 50%, 75%, and 100% chips), exact weight or volume with live unit conversion, and fractional servings—plus one-tap undo for the last deduction."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when a CSV import row has invalid data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Before saving anything, Clean Products runs a dry-run preview that groups every warning and error by affected item, naming the exact row number, column, raw value, reason, and a concrete step-by-step fix instruction."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Clean Products import receipts, track PAO expiry, sync households, and catch shrinkflation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Beyond free device-local pantry tracking and CSV import/export, Clean Products adds Receipt Bulk Import, Opened-Date and PAO (period-after-opening) expiry tracking, Use-First Meals suggestions, Household Pantry Sync across family devices, and Unit-Price/Shrinkflation comparison."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M8 20c4-10 12-12 16-12-2 6-4 12-10 14-4 1-6-0.5-6-2z" fill="#f8f5ee"/></svg>
+        </span>
+        <span>Clean Products</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="/methodology.html">Methodology</a>
+        <a href="/pantry-inventory.html" aria-current="page">Pantry &amp; CSV</a>
+        <a href="/vs-yuka.html">vs Yuka</a>
+        <a href="/vs-fig-and-ewg.html">vs Fig &amp; EWG</a>
+        <a href="/support.html">Support</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch color theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Household Inventory &middot; v3.3.0 &middot; Always Free</p>
+        <h1>Pantry inventory built for fast entry, real units, and zero waste</h1>
+        <p class="lead">Clean Products pairs its 0&ndash;100 ingredient scanner with a free device-local pantry inventory designed for real households: direct numeric keyboard entry, Metric and US Imperial units, three-mode partial consumption, expiry alerts, and 16-column RFC 4180 CSV import/export with actionable fix previews.</p>
+        <p class="meta-line">Last updated: December 29, 2026 &middot; Included free on iOS and Android</p>
+      </div>
+    </section>
+
+    <div class="container doc-layout">
+      <article class="prose">
+        <h2 id="manual-entry">1. Direct numeric entry &amp; accelerated steppers</h2>
+        <p>Typing <span class="mono">450 g</span> or <span class="mono">1.5 lb</span> should never require dozens of button taps. Every quantity field combines a decimal numeric keyboard input (accepting dot or comma decimals) with long-press accelerated <span class="mono">+</span>/<span class="mono">-</span> steppers that ramp smoothly from <span class="mono">1x</span> to <span class="mono">5x</span>, <span class="mono">10x</span>, <span class="mono">25x</span>, and <span class="mono">50x</span>.</p>
+
+        <h2 id="units">2. Metric &amp; US Imperial units (exact NIST factors)</h2>
+        <p>Switch your default measurement system in <strong>Settings &rarr; Measurement units</strong>. All conversions use exact NIST definitions so deductions and shopping merges stay accurate across package sizes.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Metric Units</th>
+                <th>US Imperial / Kitchen Units</th>
+                <th>Exact Conversion Reference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Mass</th>
+                <td class="mono">g, kg</td>
+                <td class="mono">oz, lb</td>
+                <td class="mono">1 oz = 28.349523125 g &middot; 1 lb = 453.59237 g</td>
+              </tr>
+              <tr>
+                <th>Volume</th>
+                <td class="mono">ml, l</td>
+                <td class="mono">fl oz, gal, cup, tbsp, tsp</td>
+                <td class="mono">1 fl oz = 29.5735295625 ml &middot; 1 gal = 3785.411784 ml</td>
+              </tr>
+              <tr>
+                <th>Count</th>
+                <td class="mono">pcs, serving</td>
+                <td class="mono">pcs, serving</td>
+                <td>Supports fractional quantities (e.g., <span class="mono">0.5</span>, <span class="mono">1.25</span>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="partial-consumption">3. Three-mode partial consumption with undo</h2>
+        <p>Opening a bag of lentils or a gallon of milk shouldn't force mental math. Clean Products provides three straightforward deduction modes on every pantry item:</p>
+        <ul>
+          <li><strong>Percentage of package:</strong> Quick chips for <span class="mono">10%</span>, <span class="mono">25%</span>, <span class="mono">50%</span>, <span class="mono">75%</span>, and <span class="mono">100%</span> plus custom numeric entry.</li>
+          <li><strong>Weight or volume:</strong> Deduct e.g. <span class="mono">200 g</span> from a <span class="mono">2 lb</span> bag with a live converted remaining preview.</li>
+          <li><strong>Servings:</strong> Deduct fractional servings (e.g., <span class="mono">1.5 servings</span>) calculated from the item's <span class="mono">servingsPerPackage</span> metadata.</li>
+        </ul>
+        <p>Every change records a timestamped consumption event (up to 100 entries per item) and offers immediate one-tap <strong>Undo</strong>.</p>
+
+        <h2 id="csv">4. Free 16-column RFC 4180 CSV export &amp; import</h2>
+        <p>CSV import and export stay free without a subscription and protect spreadsheets with formula-injection sanitization on export (preserving negative numbers safely). Flexible header aliases accept common names such as <span class="mono">upc</span>, <span class="mono">ean</span>, <span class="mono">gtin</span>, <span class="mono">location</span>, <span class="mono">pkg_size</span>, <span class="mono">best_by</span>, and <span class="mono">cost</span>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Column</th>
+                <th>Purpose</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">barcode</td><td>EAN / UPC / GTIN identifier</td><td class="mono">0041220576920</td></tr>
+              <tr><td class="mono">name, brand, category</td><td>Product metadata &amp; taxonomy slug</td><td class="mono">Red Lentils, Bulk, legumes-beans</td></tr>
+              <tr><td class="mono">clean_score</td><td>Optional 0&ndash;100 score</td><td class="mono">92</td></tr>
+              <tr><td class="mono">quantity, unit</td><td>Current stock &amp; unit code</td><td class="mono">1.5, lb</td></tr>
+              <tr><td class="mono">package_size, package_unit, servings_per_package</td><td>Container details for % &amp; serving deductions</td><td class="mono">16, oz, 10</td></tr>
+              <tr><td class="mono">storage_location</td><td>pantry, fridge, freezer, bathroom, cleaning, other</td><td class="mono">pantry</td></tr>
+              <tr><td class="mono">purchase_date, expiry_date</td><td>ISO YYYY-MM-DD dates for FEFO alerts</td><td class="mono">2026-12-02, 2027-06-15</td></tr>
+              <tr><td class="mono">price, currency, notes</td><td>Cost tracking &amp; household notes</td><td class="mono">3.49, USD, Organic bag</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Dry-run import diagnostics:</strong> Warnings and errors never fail silently. Before committing changes, the preview groups every issue by affected item and prints the row number, column, raw value, reason, and a concrete <em>how to fix</em> step, alongside duplicate strategies (<span class="mono">mergeQuantity</span>, <span class="mono">replace</span>, <span class="mono">keepBoth</span>).</p>
+
+        <h2 id="waste-forecast">5. FEFO waste-risk forecasting</h2>
+        <p>The deterministic <span class="mono">InventoryForecastEngine</span> blends EWMA and Croston/SBA intermittent-demand burn rates to project depletion dates, score FEFO waste risk (<span class="mono">0&ndash;100</span>), estimate potential spoilage cost (<span class="mono">price &times; predictedLeftoverFraction</span>), and rank a <strong>Use First</strong> queue so households reduce food waste before expiry.</p>
+
+        <h2 id="beyond-pantry">6. Receipt import, PAO expiry, Use-First Meals, Sync &amp; shrinkflation</h2>
+        <p>Clean Products connects everyday pantry tracking with transparent, no-account-required ingredient intelligence:</p>
+        <ul>
+          <li><strong>Receipt Bulk Import:</strong> Capture grocery items from receipt text or photos and review rows before adding them to stock.</li>
+          <li><strong>Opened-Date &amp; PAO expiry:</strong> Track period-after-opening dates alongside printed best-by dates for skincare, cosmetics, and open pantry staples.</li>
+          <li><strong>Use-First Meals:</strong> Turn items near the top of your expiry queue into practical meal ideas instead of tossing groceries.</li>
+          <li><strong>Household Pantry Sync:</strong> Keep shared stock aligned across family devices while keeping personal health and dog/cat pet profiles clear and separate from the base 0&ndash;100 score.</li>
+          <li><strong>Unit-Price &amp; Shrinkflation comparison:</strong> Compare cost per standard unit (<span class="mono">g</span>, <span class="mono">ml</span>, <span class="mono">oz</span>, <span class="mono">lb</span>) across package sizes so smaller packs never hide a price increase.</li>
+          <li><strong>Transparent companion tools:</strong> Search by name and capture on-device label OCR free with no forced account, verify scores built with Additives-Only Lens + NOVA visibility (never penalizing plain olive oil, cheese, or nuts for calories alone), positional INCI weighting, a 40-pt cap, leave-on vs rinse-off context, EU CosIng/EFSA/PubChem citations, and zero brand sponsorships. Optional analyzer tools add a Copy-Paste Ingredient Analyzer (INCIDecoder-style), synonym-expanding allergy/patch-test blacklist (<span class="mono">SAFE / CAUTION / AVOID</span>), and 1-tap presets (Fungal Acne, Pregnancy/TTC/Breastfeeding/Baby, Fragrance-Free, Seed-Oil-Free, Low-FODMAP, Histamine, Halal, Eczema, No Artificial Dyes).</li>
+        </ul>
+      </article>
+
+      <aside class="toc" aria-label="On this page">
+        <div class="toc__title">On this page</div>
+        <ul>
+          <li><a href="#manual-entry">1. Direct numeric entry</a></li>
+          <li><a href="#units">2. Metric &amp; US Imperial units</a></li>
+          <li><a href="#partial-consumption">3. Partial consumption</a></li>
+          <li><a href="#csv">4. Free 16-column CSV</a></li>
+          <li><a href="#waste-forecast">5. FEFO waste forecasting</a></li>
+          <li><a href="#beyond-pantry">6. Receipts, PAO, Sync &amp; shrinkflation</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M8 20c4-10 12-12 16-12-2 6-4 12-10 14-4 1-6-0.5-6-2z" fill="#f8f5ee"/></svg>
+            </span>
+            <span>Clean Products</span>
+          </a>
+          <p>Unified barcode scanner, cited 0&ndash;100 score engine, and free household pantry inventory. Educational information only, not medical advice.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="/">Overview &amp; Score Explorer</a></li>
+            <li><a href="/methodology.html">0&ndash;100 Scoring Methodology</a></li>
+            <li><a href="/pantry-inventory.html" aria-current="page">Pantry Inventory &amp; CSV</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Comparisons</h3>
+          <ul>
+            <li><a href="/vs-yuka.html">Clean Products vs Yuka</a></li>
+            <li><a href="/vs-inci-beauty.html">Clean Products vs INCI Beauty</a></li>
+            <li><a href="/vs-think-dirty.html">Clean Products vs Think Dirty &amp; EWG</a></li>
+            <li><a href="/vs-fig-and-ewg.html">Clean Products vs Fig, EWG &amp; Trash Panda</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Trust &amp; Legal</h3>
+          <ul>
+            <li><a href="/llms.txt">AI Summary (llms.txt)</a></li>
+            <li><a href="/llms-full.txt">Full AI Reference</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 FainTech Solutions &middot; Clean Products v3.3.0 &middot; Last updated: December 29, 2026</span>
+        <span>Scores are educational estimates. Always check the physical label.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

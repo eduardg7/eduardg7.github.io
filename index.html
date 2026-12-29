@@ -60,7 +60,8 @@
         "alternateName": "Clean Products: Food, Cosmetic & Pet Food Scanner",
         "operatingSystem": "iOS, Android",
         "applicationCategory": "HealthAndFitnessApplication",
-        "softwareVersion": "3.2.1",
+        "softwareVersion": "3.3.0",
+        "dateModified": "2026-12-29",
         "description": "Barcode and OCR label scanner for food, cosmetics (INCI), household cleaners, and pet food that returns a deterministic 0–100 clean score with every deduction cited to public regulatory sources, Bayesian confidence calibration, and cross-product routine conflict checking.",
         "url": "https://eduardg7.github.io/",
         "downloadUrl": [
@@ -107,6 +108,9 @@
           "Cross-product skincare routine cumulative exposure and active chemical conflict checker",
           "Pareto-optimal cleaner product swaps and household pantry clean-lift simulator",
           "OCR-resilient fuzzy INCI and E-number label scanner",
+          "Household pantry inventory with direct numeric entry, Metric & US Imperial units (lb, oz, gal, fl oz), and 3-mode partial consumption",
+          "Free 16-column RFC 4180 CSV export and import with actionable row-level remediation hints (no subscription required)",
+          "Zero-miss UPC-E/GS1 barcode expansion, multi-source record fusion, and hybrid photo + description OCR matching",
           "Free name search, offline cached history, device-local household profiles, and 73 languages"
         ]
       },
@@ -151,6 +155,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Core scanning, label OCR, and product search are free (with conservatively capped ads). Optional Premium plans ($2.99/month, $19.99/year with a 7-day free trial, or $79.99 one-time Lifetime) remove ads and unlock unlimited product comparisons and advanced analysis."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Clean Products include free pantry inventory tracking and CSV import/export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Household Pantry Inventory and 16-column RFC 4180 CSV export/import are free without a subscription, supporting direct numeric decimal entry, Metric and US Imperial units (g, kg, ml, l, oz, lb, fl oz, gal, cup, tbsp, tsp), partial consumption by percentage, weight/volume, or servings, expiry alerts, and actionable row-level import fix hints."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Clean Products identify products when a barcode is missing or unreadable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clean Products expands UPC-E barcodes, prioritizes valid GS1 mod-10 check digits over lot numbers, fuses partial records across catalogs to avoid empty results, and pairs a product photo with an optional name or description hint backed by multi-frame on-device OCR consensus and fuzzy typo repair."
             }
           },
           {
@@ -369,10 +389,12 @@
         <div class="bento-grid">
           <article class="bento-card bento-card--wide bento-card--featured" data-reveal>
             <div>
-              <div class="bento-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <div class="bento-card__head">
+                <div class="bento-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                </div>
+                <h3>Four categories, one unified 0&ndash;100 score language</h3>
               </div>
-              <h3>Four categories, one unified 0&ndash;100 score language</h3>
               <p>Scan groceries, INCI skincare and makeup, household cleaners, and pet food in the same app. Domain-aware filtering keeps workplace GHS codes out of food while applying leave-on exposure multipliers (<span class="mono">1.4&times;</span> for sunscreen and baby care, <span class="mono">1.2&times;</span> for toothpaste and deodorant) where contact matters most.</p>
             </div>
             <div class="bento-meta">
@@ -385,10 +407,12 @@
 
           <article class="bento-card bento-card--narrow" data-reveal>
             <div>
-              <div class="bento-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              <div class="bento-card__head">
+                <div class="bento-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <h3>Cited deductions &amp; Bayesian confidence</h3>
               </div>
-              <h3>Cited deductions &amp; Bayesian confidence</h3>
               <p>Every penalty names its regulatory or peer-reviewed source and authority tier. Each product displays a calibrated confidence interval, matched-ingredient ratio, and last-verified date&mdash;never a fake 100 when data is missing.</p>
             </div>
             <div class="bento-meta">
@@ -399,10 +423,12 @@
 
           <article class="bento-card bento-card--narrow" data-reveal>
             <div>
-              <div class="bento-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+              <div class="bento-card__head">
+                <div class="bento-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+                </div>
+                <h3>Routine cumulative exposure &amp; active conflicts</h3>
               </div>
-              <h3>Routine cumulative exposure &amp; active conflicts</h3>
               <p>Five &ldquo;good&rdquo; products can still clash on your skin. Analyze your full daily routine for cumulative paraben, sulfate, or fragrance allergen stacking and active chemical conflicts such as retinoids with AHA/BHA or benzoyl peroxide.</p>
             </div>
             <div class="bento-meta">
@@ -413,10 +439,12 @@
 
           <article class="bento-card bento-card--wide" data-reveal>
             <div>
-              <div class="bento-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <div class="bento-card__head">
+                <div class="bento-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </div>
+                <h3>Pareto-optimal cleaner swaps &amp; pantry lift simulator</h3>
               </div>
-              <h3>Pareto-optimal cleaner swaps &amp; pantry lift simulator</h3>
               <p>Find independent, non-sponsored cleaner alternatives ranked across Clean Score gain, your household allergen or pet constraints, and data confidence. Simulate how swapping your lowest-scoring staples lifts your overall pantry average before you head to the store.</p>
             </div>
             <div class="bento-meta">
@@ -427,20 +455,24 @@
 
           <article class="bento-card bento-card--half" data-reveal>
             <div>
-              <div class="bento-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+              <div class="bento-card__head">
+                <div class="bento-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+                </div>
+                <h3>OCR-resilient fuzzy INCI &amp; additive scanner</h3>
               </div>
-              <h3>OCR-resilient fuzzy INCI &amp; additive scanner</h3>
               <p>Missing barcode on a regional bottle? Photograph the printed label for free on-device OCR. Accent folding, chemical-locant preservation (<span class="mono">1,2-hexanediol</span>), and fuzzy alias matching resolve noisy scans into cited hazards without uploading your photo.</p>
             </div>
           </article>
 
           <article class="bento-card bento-card--half" data-reveal>
             <div>
-              <div class="bento-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <div class="bento-card__head">
+                <div class="bento-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <h3>Offline-first &amp; device-local household profiles</h3>
               </div>
-              <h3>Offline-first &amp; device-local household profiles</h3>
               <p>Core scanning, search, and cached scan history work offline without sign-in. Build separate device-local profiles for adults, children, skin sensitivities, or pets&mdash;personal alerts overlay cleanly without altering the objective 0&ndash;100 score.</p>
             </div>
           </article>
@@ -703,6 +735,26 @@
 
           <details class="faq-item">
             <summary>
+              <span>Does Clean Products include free pantry inventory tracking and CSV import/export?</span>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="faq-item__body">
+              <p>Yes. Both Household Pantry Inventory and 16-column RFC 4180 CSV export/import stay free without a subscription—including direct numeric keyboard entry, Metric &amp; US Imperial units (<span class="mono">g, kg, ml, l, oz, lb, fl oz, gal, cup, tbsp, tsp</span>), 3-mode partial consumption, expiry alerts, and dry-run import previews with clear fix steps. See <a href="/pantry-inventory.html">Pantry Inventory &amp; CSV</a>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How does Clean Products identify products when a barcode is missing or unreadable?</span>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="faq-item__body">
+              <p>Clean Products expands UPC-E barcodes, prioritizes valid GS1 mod-10 check digits over lot numbers, fuses partial catalog hits, and combines a product photo with an optional name or description hint backed by multi-frame on-device OCR consensus and fuzzy typo repair.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
               <span>Is the Clean Score medical or veterinary advice?</span>
               <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
             </summary>
@@ -755,6 +807,7 @@
           <ul>
             <li><a href="/" aria-current="page">Overview &amp; Score Explorer</a></li>
             <li><a href="/methodology.html">0&ndash;100 Scoring Methodology</a></li>
+            <li><a href="/pantry-inventory.html">Pantry Inventory &amp; CSV</a></li>
             <li><a href="https://apps.apple.com/app/id6784699313">iOS App Store</a></li>
             <li><a href="https://play.google.com/store/apps/details?id=ro.faintechsolutions.cleanproducts">Google Play Store</a></li>
           </ul>
@@ -766,7 +819,9 @@
             <li><a href="/vs-yuka.html">Clean Products vs Yuka</a></li>
             <li><a href="/vs-inci-beauty.html">Clean Products vs INCI Beauty</a></li>
             <li><a href="/vs-think-dirty.html">Clean Products vs Think Dirty &amp; EWG</a></li>
+            <li><a href="/vs-fig-and-ewg.html">Clean Products vs Fig, EWG &amp; Trash Panda</a></li>
             <li><a href="/llms.txt">AI &amp; Research Summary (llms.txt)</a></li>
+            <li><a href="/llms-full.txt">Full AI Reference (llms-full.txt)</a></li>
           </ul>
         </div>
 
@@ -782,7 +837,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 FainTech Solutions &middot; Clean Products v3.2.1 (Rule Engine v0.5.6) &middot; Last updated: December 2026</span>
+        <span>&copy; 2026 FainTech Solutions &middot; Clean Products v3.3.0 (Rule Engine v0.5.6) &middot; Last updated: December 29, 2026</span>
         <span>Scores are educational estimates. Always check the physical label.</span>
       </div>
     </div>

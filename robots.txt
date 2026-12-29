@@ -1,6 +1,7 @@
 # Clean Products robots.txt
 # Welcomes standard search engines and AI search / retrieval crawlers.
 # Machine-readable AI overview: https://eduardg7.github.io/llms.txt
+# Full AI reference: https://eduardg7.github.io/llms-full.txt
 
 User-agent: *
 Allow: /
