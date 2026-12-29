@@ -6,7 +6,9 @@
   <title>Clean Products — Invite</title>
   <meta name="description" content="Open a Clean Products invite or shared product link. Scan labels, see how clean a product really is, and claim Premium trial offers from friends.">
   <link rel="canonical" href="https://eduardg7.github.io/invite/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23176b45'/%3E%3Cpath d='M8 20c4-10 12-12 16-12-2 6-4 12-10 14-4 1-6-0.5-6-2z' fill='%23d4ecdd'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <style>
     :root{color-scheme:light dark}
     body{
@@ -14,7 +16,9 @@
       max-width:480px;margin:0 auto;padding:32px 20px 40px;
       color:#172018;background:#fff;
     }
-    h1{font-size:1.6rem;margin:0 0 4px}
+    .brand-row{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+    .brand-logo{width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid rgba(24,34,29,.09);box-shadow:0 1px 2px rgba(24,34,29,.08);object-fit:contain;flex-shrink:0}
+    h1{font-size:1.6rem;margin:0}
     .pitch{margin:0 0 24px;color:#3d4a41}
     .banner{
       background:#eaf6ef;border:1px solid #bfe4cf;border-radius:12px;
@@ -58,7 +62,10 @@
 </head>
 <body>
   <main>
-  <h1>Clean Products</h1>
+  <div class="brand-row">
+    <img class="brand-logo" src="/logo.png" alt="" width="40" height="40" decoding="async">
+    <h1>Clean Products</h1>
+  </div>
   <p class="pitch">Scan any product, see how clean it really is.</p>
 
   <div id="inviteBanner" class="banner" hidden>
